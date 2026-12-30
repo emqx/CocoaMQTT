@@ -107,6 +107,10 @@ Package Manager 分支依赖或本地 checkout。
 
 ```swift
 let clientID = "CocoaMQTT-" + String(ProcessInfo().processIdentifier)
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 需要与此客户端互通消息的所有客户端都要使用这个用户名。
+let username = String(format: "emqx-%016llx", UInt64.random(in: .min ... .max))
+print("Username: \(username)")
 let mqtt5 = CocoaMQTT5(clientID: clientID, host: "broker.emqx.io", port: 1883)
 
 let connectProperties = MqttConnectProperties()
@@ -116,7 +120,7 @@ connectProperties.receiveMaximum = 100
 connectProperties.maximumPacketSize = 500
 mqtt5.connectProperties = connectProperties
 
-mqtt5.username = "test"
+mqtt5.username = username
 mqtt5.password = "public"
 mqtt5.willMessage = CocoaMQTTMessage(topic: "/will", string: "dieout")
 mqtt5.keepAlive = 60
@@ -128,8 +132,12 @@ mqtt5.connect()
 
 ```swift
 let clientID = "CocoaMQTT-" + String(ProcessInfo().processIdentifier)
+// broker.emqx.io 为每个用户名提供独立的主题空间。
+// 需要与此客户端互通消息的所有客户端都要使用这个用户名。
+let username = String(format: "emqx-%016llx", UInt64.random(in: .min ... .max))
+print("Username: \(username)")
 let mqtt = CocoaMQTT(clientID: clientID, host: "broker.emqx.io", port: 1883)
-mqtt.username = "test"
+mqtt.username = username
 mqtt.password = "public"
 mqtt.willMessage = CocoaMQTTMessage(topic: "/will", string: "dieout")
 mqtt.keepAlive = 60
