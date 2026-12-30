@@ -87,6 +87,10 @@ Create a client to connect [MQTT broker](https://www.emqx.com/en/mqtt/public-mqt
 ```swift
 ///MQTT 5.0
 let clientID = "CocoaMQTT-" + String(ProcessInfo().processIdentifier)
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+let username = String(format: "emqx-%016llx", UInt64.random(in: .min ... .max))
+print("Username: \(username)")
 let mqtt5 = CocoaMQTT5(clientID: clientID, host: "broker.emqx.io", port: 1883)
 
 let connectProperties = MqttConnectProperties()
@@ -96,7 +100,7 @@ connectProperties.receiveMaximum = 100
 connectProperties.maximumPacketSize = 500
 mqtt5.connectProperties = connectProperties
 
-mqtt5.username = "test"
+mqtt5.username = username
 mqtt5.password = "public"
 mqtt5.willMessage = CocoaMQTTMessage(topic: "/will", string: "dieout")
 mqtt5.keepAlive = 60
@@ -105,8 +109,12 @@ mqtt5.connect()
 
 ///MQTT 3.1.1
 let clientID = "CocoaMQTT-" + String(ProcessInfo().processIdentifier)
+// broker.emqx.io gives each username its own topic space. Use this
+// username in every client that should exchange messages with this one.
+let username = String(format: "emqx-%016llx", UInt64.random(in: .min ... .max))
+print("Username: \(username)")
 let mqtt = CocoaMQTT(clientID: clientID, host: "broker.emqx.io", port: 1883)
-mqtt.username = "test"
+mqtt.username = username
 mqtt.password = "public"
 mqtt.willMessage = CocoaMQTTMessage(topic: "/will", string: "dieout")
 mqtt.keepAlive = 60
